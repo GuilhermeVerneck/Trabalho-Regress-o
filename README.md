@@ -1,6 +1,6 @@
 # Gravidez na adolescência nos municípios brasileiros em 2022
 
-Trabalho final de Inferência e Análise de Regressão (UC 4401, Turma Integral), UNIFESP, Instituto de Ciência e Tecnologia, Campus São José dos Campos.
+Trabalho final de Inferência e Análise de Regressão (Turma Integral), UNIFESP, Instituto de Ciência e Tecnologia, Campus São José dos Campos.
 
 Investigamos quais características dos municípios estão associadas à proporção de nascidos vivos de mães adolescentes (10 a 19 anos) em 2022, usando regressão linear múltipla.
 
@@ -8,6 +8,7 @@ Investigamos quais características dos municípios estão associadas à propor�
 
 - **Resposta:** % de nascidos vivos de mães com 10 a 19 anos, calculada a partir dos microdados do SINASC 2022 (2.561.922 nascidos vivos), agrupados pelo município de residência da mãe.
 - **Explicativas:** cobertura da Atenção Primária (e-Gestor APS), médicos por mil habitantes (CNES), renda per capita, alfabetização, % de população rural, população e densidade demográfica (Censo 2022).
+- **Base:** 5.569 dos 5.570 municípios. Lavras do Sul (RS) já faltava na base da primeira entrega, que foi montada a partir da tabela de cobertura vacinal.
 - **Base analítica:** 5.103 municípios com pelo menos 30 nascidos vivos.
 
 ## Principais resultados
@@ -16,22 +17,21 @@ Investigamos quais características dos municípios estão associadas à propor�
 - Renda e densidade demográfica têm as associações mais fortes: municípios mais ricos e mais urbanos têm proporções menores de mães adolescentes.
 - Os resíduos se agrupam por região, o que sugere uma variável omitida. Incluir a região no modelo é o próximo passo.
 
-## Estrutura
+## Arquivos
 
-- `Entregas/Relatorio_segunda_entrega.pdf`: relatório final
-- `Entregas/SegundaEntregaTrabalhoRLM.ipynb`: notebook em R, com toda a análise
-- `Entregas/planilha_segunda_entrega.xlsx`: base usada no notebook, com dicionário de variáveis
-- `Entregas/segunda_entrega/preparo_base_sinasc.R`: script que gera a planilha a partir dos microdados
-- `Entregas/segunda_entrega/relatorio/`: fonte LaTeX do relatório e figuras
-- `Dados/Tabelas/`: tabelas originais (SINASC, CNES, e-Gestor APS, IBGE)
+- `SegundaEntregaTrabalhoRLM.ipynb`: notebook em R, com toda a análise e as saídas já executadas.
+- `planilha_segunda_entrega.xlsx`: base usada no notebook. A aba `dados` tem uma linha por município, e a aba `dicionario` descreve cada coluna e sua fonte.
+- `planilha_dados_originais_e_transformados.xlsx`: base da primeira entrega, com as variáveis municipais antes e depois das transformações, o dicionário e os resultados do Box–Tidwell e das correlações. As explicativas da segunda entrega vêm dela.
+
+Os microdados do SINASC (cerca de 900 MB) não estão no repositório. Eles estão no [portal de dados abertos do Ministério da Saúde](https://dadosabertos.saude.gov.br/dataset/sistema-de-informacao-sobre-nascidos-vivos-sinasc).
 
 ## Como reproduzir
 
-1. Abra o notebook no Google Colab, com kernel R.
+1. Abra `SegundaEntregaTrabalhoRLM.ipynb` no Google Colab, com o ambiente de execução em R.
 2. Envie `planilha_segunda_entrega.xlsx` para a pasta da sessão.
-3. Execute as células em ordem. A primeira instala os pacotes que faltarem.
+3. Execute as células em ordem. A primeira instala os pacotes que faltarem: readxl, car, corrgram, GGally, olsrr, nortest, lmtest, sandwich e knitr.
 
-Para refazer a planilha a partir dos dados brutos, extraia `Dados/Tabelas/SINASC_2022.rar` e rode `preparo_base_sinasc.R`.
+A célula do critério do R² ajustado ajusta os 8.191 subconjuntos de termos e leva alguns minutos.
 
 ## Autores
 
